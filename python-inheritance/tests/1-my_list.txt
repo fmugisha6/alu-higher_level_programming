@@ -1,0 +1,35 @@
+>>> MyList = __import__('1-my_list').MyList
+
+>>> my_list = MyList()
+>>> my_list.append(1)
+>>> my_list.append(4)
+>>> my_list.append(2)
+>>> my_list.append(3)
+>>> my_list.append(5)
+>>> print(my_list)
+[1, 4, 2, 3, 5]
+>>> my_list.print_sorted()
+[1, 2, 3, 4, 5]
+>>> print(my_list)
+[1, 4, 2, 3, 5]
+
+>>> empty = MyList()
+>>> empty.print_sorted()
+[]
+
+>>> negatives = MyList([3, -1, 2, -7])
+>>> negatives.print_sorted()
+[-7, -1, 2, 3]
+>>> print(negatives)
+[3, -1, 2, -7]
+
+>>> duplicates = MyList([2, 2, 1, 1])
+>>> duplicates.print_sorted()
+[1, 1, 2, 2]
+
+>>> already_sorted = MyList([1, 2, 3])
+>>> already_sorted.print_sorted()
+[1, 2, 3]
+
+>>> isinstance(my_list, list)
+True
