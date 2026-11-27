@@ -31,3 +31,7 @@ Each script is run by piping it into `mysql`, for example:
 | 14-average.sql | Computes the average score |
 | 15-groups.sql | Counts the records per score |
 | 16-no_link.sql | Lists records that have a name |
+| 100-move_to_utf8.sql | Converts the database, table and field to utf8mb4 |
+| 101-avg_temperatures.sql | Average temperature by city |
+| 102-top_city.sql | Top 3 cities for July and August |
+| 103-max_state.sql | Max temperature of each state |
