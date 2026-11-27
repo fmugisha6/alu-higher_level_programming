@@ -1,49 +1,65 @@
 >>> BaseGeometry = __import__('7-base_geometry').BaseGeometry
+
+Check instantiation:
 >>> bg = BaseGeometry()
 
+Check area():
+>>> bg.area()
+Traceback (most recent call last):
+Exception: area() is not implemented
+
+Check integer_validator() with missing arguments:
+>>> bg.integer_validator()  # doctest: +IGNORE_EXCEPTION_DETAIL
+Traceback (most recent call last):
+TypeError: integer_validator() missing 2 required positional arguments
+
+>>> bg.integer_validator("age")  # doctest: +IGNORE_EXCEPTION_DETAIL
+Traceback (most recent call last):
+TypeError: integer_validator() missing 1 required positional argument
+
+Valid values:
+>>> bg.integer_validator("age", 1)
 >>> bg.integer_validator("my_int", 12)
 >>> bg.integer_validator("width", 89)
 
->>> bg.integer_validator("name", "John")
-Traceback (most recent call last):
-TypeError: name must be an integer
-
+Values that are not greater than 0:
 >>> bg.integer_validator("age", 0)
 Traceback (most recent call last):
 ValueError: age must be greater than 0
 
->>> bg.integer_validator("distance", -4)
+>>> bg.integer_validator("age", -4)
 Traceback (most recent call last):
-ValueError: distance must be greater than 0
+ValueError: age must be greater than 0
 
->>> bg.integer_validator("flag", True)
+Values that are not integers:
+>>> bg.integer_validator("age", "4")
 Traceback (most recent call last):
-TypeError: flag must be an integer
+TypeError: age must be an integer
 
->>> bg.integer_validator("pi", 3.14)
+>>> bg.integer_validator("age", (4,))
 Traceback (most recent call last):
-TypeError: pi must be an integer
+TypeError: age must be an integer
 
->>> bg.integer_validator("items", [3])
+>>> bg.integer_validator("age", [3])
 Traceback (most recent call last):
-TypeError: items must be an integer
+TypeError: age must be an integer
 
->>> bg.integer_validator("point", (3,))
+>>> bg.integer_validator("age", True)
 Traceback (most recent call last):
-TypeError: point must be an integer
+TypeError: age must be an integer
 
->>> bg.integer_validator("data", {3, 4})
+>>> bg.integer_validator("age", {3, 4})
 Traceback (most recent call last):
-TypeError: data must be an integer
+TypeError: age must be an integer
 
->>> bg.integer_validator("mapping", {"a": 3})
+>>> bg.integer_validator("age", None)
 Traceback (most recent call last):
-TypeError: mapping must be an integer
+TypeError: age must be an integer
 
->>> bg.integer_validator("nothing", None)
+>>> bg.integer_validator("age", 13.5)
 Traceback (most recent call last):
-TypeError: nothing must be an integer
+TypeError: age must be an integer
 
->>> bg.area()
+>>> bg.integer_validator("name", "John")
 Traceback (most recent call last):
-Exception: area() is not implemented
+TypeError: name must be an integer
