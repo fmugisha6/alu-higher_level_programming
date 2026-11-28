@@ -1,51 +1,98 @@
-===============================
-How to Use 101-lazy_matrix_mul.py
-===============================
+The ``101-lazy_matrix_mul`` module
+==================================
 
-This module defines a function lazy_matrix_mul(m_a, m_b) that multiplies
-two matrices using NumPy.
+Using ``lazy_matrix_mul``
+-------------------------
 
-Usage
-=====
+Import the function:
+    >>> lazy_matrix_mul = __import__('101-lazy_matrix_mul').lazy_matrix_mul
 
->>> lazy_matrix_mul = __import__('101-lazy_matrix_mul').lazy_matrix_mul
+NumPy raises its own exceptions, and their classes and messages change
+between versions. This helper reports which kind of exception was raised
+(TypeError or ValueError), so the tests work with any NumPy version:
+    >>> def error_kind(m_a, m_b):
+    ...     try:
+    ...         lazy_matrix_mul(m_a, m_b)
+    ...     except Exception as error:
+    ...         if isinstance(error, TypeError):
+    ...             return "TypeError"
+    ...         if isinstance(error, ValueError):
+    ...             return "ValueError"
+    ...         return type(error).__name__
+    ...     return "no error"
 
 Two square matrices:
+    >>> print(lazy_matrix_mul([[1, 2], [3, 4]], [[1, 2], [3, 4]]))
+    [[ 7 10]
+     [15 22]]
 
->>> print(lazy_matrix_mul([[1, 2], [3, 4]], [[1, 2], [3, 4]]))
-[[ 7 10]
- [15 22]]
+A row matrix and a square matrix:
+    >>> print(lazy_matrix_mul([[1, 2]], [[3, 4], [5, 6]]))
+    [[13 16]]
 
 Matrices of different shapes:
+    >>> print(lazy_matrix_mul([[1, 2, 3], [4, 5, 6]],
+    ...                       [[7, 8], [9, 10], [11, 12]]))
+    [[ 58  64]
+     [139 154]]
+    >>> print(lazy_matrix_mul([[1, 2, 3]], [[1], [2], [3]]))
+    [[14]]
 
->>> print(lazy_matrix_mul([[1, 2]], [[3, 4], [5, 6]]))
-[[13 16]]
+One element each:
+    >>> print(lazy_matrix_mul([[2]], [[3]]))
+    [[6]]
+
+Negative numbers and zeros:
+    >>> print(lazy_matrix_mul([[-1, 2]], [[3], [-4]]))
+    [[-11]]
+    >>> print(lazy_matrix_mul([[0, 0], [0, 0]], [[5, 6], [7, 8]]))
+    [[0 0]
+     [0 0]]
 
 Floats:
+    >>> lazy_matrix_mul([[1.5, 2]], [[2], [4]]).tolist()
+    [[11.0]]
+    >>> lazy_matrix_mul([[0.5, 0.5]], [[2, 4], [6, 8]]).tolist()
+    [[4.0, 6.0]]
 
->>> print(lazy_matrix_mul([[1.5, 2]], [[2], [3]]))
-[[9.]]
+The result is a NumPy array:
+    >>> type(lazy_matrix_mul([[1]], [[1]])).__name__
+    'ndarray'
 
-Shapes that cannot be multiplied:
+The original matrices are not modified:
+    >>> m_a = [[1, 2], [3, 4]]
+    >>> m_b = [[5, 6], [7, 8]]
+    >>> print(lazy_matrix_mul(m_a, m_b))
+    [[19 22]
+     [43 50]]
+    >>> m_a, m_b
+    ([[1, 2], [3, 4]], [[5, 6], [7, 8]])
 
->>> lazy_matrix_mul([[1, 2], [3, 4]], [[1, 2, 3]])
-Traceback (most recent call last):
-ValueError: shapes (2,2) and (1,3) not aligned: 2 (dim 1) != 1 (dim 0)
+Matrices that can't be multiplied:
+    >>> error_kind([[1, 2], [3, 4]], [[1, 2, 3]])
+    'ValueError'
+    >>> error_kind([[1, 2, 3]], [[1, 2]])
+    'ValueError'
 
-Scalar operands are not allowed:
+An empty matrix:
+    >>> error_kind([], [[1, 2]])
+    'ValueError'
+    >>> error_kind([[]], [[1, 2]])
+    'ValueError'
+    >>> error_kind([[1, 2]], [])
+    'ValueError'
+    >>> error_kind([[1, 2]], [[]])
+    'ValueError'
 
->>> lazy_matrix_mul(2, 3)
-Traceback (most recent call last):
-ValueError: Scalar operands are not allowed, use '*' instead
+An element that is not a number:
+    >>> error_kind([[1, "a"]], [[1], [2]])
+    'TypeError'
+    >>> error_kind([[1, 2]], [[1], ["b"]])
+    'TypeError'
+    >>> error_kind([["a", "b"]], [[1], [2]])
+    'TypeError'
 
-Empty matrices:
-
->>> lazy_matrix_mul([[]], [[]])
-Traceback (most recent call last):
-ValueError: shapes (1,0) and (1,0) not aligned: 0 (dim 1) != 1 (dim 0)
-
-Non-numeric values:
-
->>> lazy_matrix_mul([["a", "b"]], [["c"], ["d"]])
-Traceback (most recent call last):
-TypeError: invalid data type for einsum
+Missing arguments:
+    >>> lazy_matrix_mul([[1]])  # doctest: +IGNORE_EXCEPTION_DETAIL
+    Traceback (most recent call last):
+    TypeError: lazy_matrix_mul() missing 1 required positional argument: 'm_b'
