@@ -21,3 +21,8 @@ Scripts that talk to MySQL with `MySQLdb` (tasks 0-5) and with
 | 13-model_state_delete_a.py | Deletes states containing the letter a |
 | model_city.py | City class (SQLAlchemy) |
 | 14-model_city_fetch_by_state.py | Lists all cities with their state |
+| relationship_state.py | State class with the cities relationship |
+| relationship_city.py | City class (state reference comes from the relationship) |
+| 100-relationship_states_cities.py | Creates California with San Francisco |
+| 101-relationship_states_cities_list.py | Lists states with their cities |
+| 102-relationship_cities_states_list.py | Lists cities with their state |
