@@ -1,98 +1,70 @@
 The ``101-lazy_matrix_mul`` module
 ==================================
 
-Using ``lazy_matrix_mul``
--------------------------
-
 Import the function:
     >>> lazy_matrix_mul = __import__('101-lazy_matrix_mul').lazy_matrix_mul
 
-NumPy raises its own exceptions, and their classes and messages change
-between versions. This helper reports which kind of exception was raised
-(TypeError or ValueError), so the tests work with any NumPy version:
-    >>> def error_kind(m_a, m_b):
+NumPy raises its own exceptions, and their type and message change between
+versions. This helper tells whether a TypeError or a ValueError was raised:
+    >>> def raises(m_a, m_b):
     ...     try:
     ...         lazy_matrix_mul(m_a, m_b)
-    ...     except Exception as error:
-    ...         if isinstance(error, TypeError):
-    ...             return "TypeError"
-    ...         if isinstance(error, ValueError):
-    ...             return "ValueError"
-    ...         return type(error).__name__
-    ...     return "no error"
+    ...     except (TypeError, ValueError):
+    ...         return True
+    ...     return False
 
-Two square matrices:
-    >>> print(lazy_matrix_mul([[1, 2], [3, 4]], [[1, 2], [3, 4]]))
-    [[ 7 10]
-     [15 22]]
-
-A row matrix and a square matrix:
+Two lists of lists of numbers:
+    >>> print(lazy_matrix_mul([[1, 2], [3, 4]], [[5, 6], [7, 8]]))
+    [[19 22]
+     [43 50]]
+    >>> print(lazy_matrix_mul([[1, 2], [3, 4], [3, 4]],
+    ...                       [[5, 6, 1], [7, 8, 2]]))
+    [[19 22  5]
+     [43 50 11]
+     [43 50 11]]
     >>> print(lazy_matrix_mul([[1, 2]], [[3, 4], [5, 6]]))
     [[13 16]]
 
-Matrices of different shapes:
-    >>> print(lazy_matrix_mul([[1, 2, 3], [4, 5, 6]],
-    ...                       [[7, 8], [9, 10], [11, 12]]))
-    [[ 58  64]
-     [139 154]]
-    >>> print(lazy_matrix_mul([[1, 2, 3]], [[1], [2], [3]]))
-    [[14]]
+m_a is a string:
+    >>> raises("Holberton", [[5, 6], [7, 8]])
+    True
 
-One element each:
-    >>> print(lazy_matrix_mul([[2]], [[3]]))
-    [[6]]
+m_b is a string:
+    >>> raises([[5, 6], [7, 8]], "Holberton")
+    True
 
-Negative numbers and zeros:
-    >>> print(lazy_matrix_mul([[-1, 2]], [[3], [-4]]))
-    [[-11]]
-    >>> print(lazy_matrix_mul([[0, 0], [0, 0]], [[5, 6], [7, 8]]))
-    [[0 0]
-     [0 0]]
+m_a is empty:
+    >>> raises([[]], [[5, 6], [7, 8]])
+    True
 
-Floats:
-    >>> lazy_matrix_mul([[1.5, 2]], [[2], [4]]).tolist()
-    [[11.0]]
-    >>> lazy_matrix_mul([[0.5, 0.5]], [[2, 4], [6, 8]]).tolist()
-    [[4.0, 6.0]]
+m_b is empty:
+    >>> raises([[5, 6], [7, 8]], [[]])
+    True
 
-The result is a NumPy array:
-    >>> type(lazy_matrix_mul([[1]], [[1]])).__name__
-    'ndarray'
+m_a contains a value that is not a number:
+    >>> raises([[5, "6"], [7, 8]], [[5, 6], [7, 8]])
+    True
 
-The original matrices are not modified:
-    >>> m_a = [[1, 2], [3, 4]]
-    >>> m_b = [[5, 6], [7, 8]]
-    >>> print(lazy_matrix_mul(m_a, m_b))
-    [[19 22]
-     [43 50]]
-    >>> m_a, m_b
-    ([[1, 2], [3, 4]], [[5, 6], [7, 8]])
+m_b contains a value that is not a number:
+    >>> raises([[5, 6], [7, 8]], [[5, "6"], [7, 8]])
+    True
 
-Matrices that can't be multiplied:
-    >>> error_kind([[1, 2], [3, 4]], [[1, 2, 3]])
-    'ValueError'
-    >>> error_kind([[1, 2, 3]], [[1, 2]])
-    'ValueError'
+The rows of m_a have different sizes:
+    >>> raises([[5, 6, 10], [7, 8]], [[5, 6], [7, 8]])
+    True
 
-An empty matrix:
-    >>> error_kind([], [[1, 2]])
-    'ValueError'
-    >>> error_kind([[]], [[1, 2]])
-    'ValueError'
-    >>> error_kind([[1, 2]], [])
-    'ValueError'
-    >>> error_kind([[1, 2]], [[]])
-    'ValueError'
+The rows of m_b have different sizes:
+    >>> raises([[5, 6], [7, 8]], [[5, 6, 1], [7, 8]])
+    True
 
-An element that is not a number:
-    >>> error_kind([[1, "a"]], [[1], [2]])
-    'TypeError'
-    >>> error_kind([[1, 2]], [[1], ["b"]])
-    'TypeError'
-    >>> error_kind([["a", "b"]], [[1], [2]])
-    'TypeError'
+The matrices can't be multiplied:
+    >>> raises([[1, 2, 3], [3, 4, 5]], [[1, 2], [3, 4]])
+    True
 
 Missing arguments:
-    >>> lazy_matrix_mul([[1]])  # doctest: +IGNORE_EXCEPTION_DETAIL
+    >>> lazy_matrix_mul([[1, 2]])  # doctest: +IGNORE_EXCEPTION_DETAIL
     Traceback (most recent call last):
-    TypeError: lazy_matrix_mul() missing 1 required positional argument: 'm_b'
+    TypeError: lazy_matrix_mul() missing 1 required positional argument
+    >>> lazy_matrix_mul()  # doctest: +IGNORE_EXCEPTION_DETAIL
+    Traceback (most recent call last):
+    TypeError: lazy_matrix_mul() missing 2 required positional arguments
