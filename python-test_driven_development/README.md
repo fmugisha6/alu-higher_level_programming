@@ -24,3 +24,7 @@ unittest, applied to small functions written test-first.
 | tests/5-text_indentation.txt | Doctests for text_indentation |
 | 6-max_integer.py | The function tested by the unit tests |
 | tests/6-max_integer_test.py | Unit tests for max_integer |
+| 100-matrix_mul.py | Multiplies two matrices without any module |
+| tests/100-matrix_mul.txt | Doctests for matrix_mul |
+| 101-lazy_matrix_mul.py | Multiplies two matrices with NumPy |
+| tests/101-lazy_matrix_mul.txt | Doctests for lazy_matrix_mul |
