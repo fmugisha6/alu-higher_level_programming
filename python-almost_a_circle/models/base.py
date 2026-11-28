@@ -1,5 +1,6 @@
 #!/usr/bin/python3
 """Module that defines the Base class used by all the other classes."""
+import csv
 import json
 
 
@@ -62,3 +63,36 @@ class Base:
         except FileNotFoundError:
             return []
         return [cls.create(**item) for item in cls.from_json_string(content)]
+
+    @classmethod
+    def save_to_file_csv(cls, list_objs):
+        """Write a list of objects to <Class name>.csv."""
+        if list_objs is None:
+            list_objs = []
+        if cls.__name__ == "Rectangle":
+            fields = ["id", "width", "height", "x", "y"]
+        else:
+            fields = ["id", "size", "x", "y"]
+        filename = cls.__name__ + ".csv"
+        with open(filename, "w", newline="", encoding="utf-8") as file:
+            writer = csv.writer(file)
+            for obj in list_objs:
+                dictionary = obj.to_dictionary()
+                writer.writerow([dictionary[name] for name in fields])
+
+    @classmethod
+    def load_from_file_csv(cls):
+        """Return a list of instances loaded from <Class name>.csv."""
+        if cls.__name__ == "Rectangle":
+            fields = ["id", "width", "height", "x", "y"]
+        else:
+            fields = ["id", "size", "x", "y"]
+        filename = cls.__name__ + ".csv"
+        try:
+            with open(filename, "r", newline="", encoding="utf-8") as file:
+                rows = [row for row in csv.reader(file) if row]
+        except FileNotFoundError:
+            return []
+        return [cls.create(**{name: int(value)
+                              for name, value in zip(fields, row)})
+                for row in rows]
