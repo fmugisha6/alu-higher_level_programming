@@ -1,0 +1,90 @@
+The ``5-text_indentation`` module
+=================================
+
+Using ``text_indentation``
+--------------------------
+
+Import the function:
+    >>> text_indentation = __import__('5-text_indentation').text_indentation
+
+Each '.', '?' and ':' is followed by two new lines:
+    >>> text_indentation("Hello. How are you? Fine: thanks."); print()
+    Hello.
+    <BLANKLINE>
+    How are you?
+    <BLANKLINE>
+    Fine:
+    <BLANKLINE>
+    thanks.
+    <BLANKLINE>
+    <BLANKLINE>
+
+The last line has no new line added when it has no special character:
+    >>> text_indentation("Hello. World"); print()
+    Hello.
+    <BLANKLINE>
+    World
+
+A text without special characters:
+    >>> text_indentation("Hello World"); print()
+    Hello World
+
+An empty text prints nothing:
+    >>> text_indentation(""); print()
+    <BLANKLINE>
+
+Spaces at the beginning and at the end of lines are removed:
+    >>> text_indentation("   Hello.   World   "); print()
+    Hello.
+    <BLANKLINE>
+    World
+    >>> text_indentation("a  .  b  ?  c"); print()
+    a  .
+    <BLANKLINE>
+    b  ?
+    <BLANKLINE>
+    c
+
+Only spaces:
+    >>> text_indentation("     "); print()
+    <BLANKLINE>
+
+Consecutive special characters:
+    >>> text_indentation("What?? Really.."); print()
+    What?
+    <BLANKLINE>
+    ?
+    <BLANKLINE>
+    Really.
+    <BLANKLINE>
+    .
+    <BLANKLINE>
+    <BLANKLINE>
+
+A text that ends with a special character:
+    >>> text_indentation("The end.")
+    The end.
+    <BLANKLINE>
+
+New lines inside the text are kept:
+    >>> text_indentation("one\ntwo. three"); print()
+    one
+    two.
+    <BLANKLINE>
+    three
+
+A text that is not a string:
+    >>> text_indentation(5)
+    Traceback (most recent call last):
+    TypeError: text must be a string
+    >>> text_indentation(None)
+    Traceback (most recent call last):
+    TypeError: text must be a string
+    >>> text_indentation(["Hello."])
+    Traceback (most recent call last):
+    TypeError: text must be a string
+
+Missing arguments:
+    >>> text_indentation()  # doctest: +IGNORE_EXCEPTION_DETAIL
+    Traceback (most recent call last):
+    TypeError: text_indentation() missing 1 required positional argument: 'text'
